@@ -163,8 +163,7 @@ section.tp{padding:0 0 60px}
     <button class="langbtn" id="langbtn" type="button" aria-expanded="false" aria-controls="langpanel">🌐 Dil / Language</button>
   </div>
   <div class="langpanel" id="langpanel" hidden><div class="wrap">
-    <label class="lbl" for="langin">Hangi dile çevirelim? / Which language?</label>
-    <div class="langrow"><input id="langin" type="text" autocomplete="off" placeholder="Dil yazın: İngilizce, Arapça, Deutsch… / Type a language"><button type="button" class="btn main" id="langgo">Çevir / Translate</button></div>
+    <label class="lbl">Dil seçin / Choose language</label>
     <div class="chips" id="chips"></div>
     <p class="small" id="langmsg" role="status"></p>
   </div></div>
@@ -384,7 +383,7 @@ function update(){
   document.getElementById("count").textContent=n===ITEMS.length?L.done:n+" / "+ITEMS.length+" "+L.pcs;
 }
 buildList();
-var LANGS=[['English','English','İngilizce'],['العربية','Arabic','Arapça'],['Deutsch','German','Almanca'],['Русский','Russian','Rusça'],['Français','French','Fransızca'],['Español','Spanish','İspanyolca'],['Italiano','Italian','İtalyanca'],['فارسی','Persian','Farsça'],['Kurdî','Kurdish (Kurmanji)','Kürtçe'],['Azərbaycanca','Azerbaijani','Azerice'],['Shqip','Albanian','Arnavutça'],['Bosanski','Bosnian','Boşnakça'],['Български','Bulgarian','Bulgarca'],['Ελληνικά','Greek','Yunanca'],['中文','Chinese (Simplified)','Çince'],['日本語','Japanese','Japonca'],['한국어','Korean','Korece'],['हिन्दी','Hindi','Hintçe']];
+var LANGS=[['English','English','İngilizce']];
 var $=function(i){return document.getElementById(i)},nodes=[],busy=false,ODATA=JSON.parse(JSON.stringify(DATA)),OITEMS=ITEMS.slice(),OL=Object.assign({},L),OTITLE=document.title;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function collect(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,r=[];while(n=w.nextNode()){var t=n.nodeValue.trim(),p=n.parentNode;if(!t||/^[\d\s]+$/.test(t)||/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest('#tabs,#panel,#list,#count,#langpanel,#langbtn,.dyn'))continue;r.push(n)}return r}
@@ -417,10 +416,6 @@ function pick(l){l[1]==='Turkish'?reset():go(l[1])}
 function chips(f){var h=$('chips');h.innerHTML='';var q=(f||'').trim().toLowerCase();
   var list=[['Türkçe','Turkish','Türkçe']].concat(LANGS).filter(function(l){return !q||l.join(' ').toLowerCase().indexOf(q)>-1});
   list.forEach(function(l){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=l[0];b.onclick=function(){pick(l)};h.appendChild(b)});return list}
-function submit(){var v=$('langin').value.trim();if(!v)return;var l=chips(v);l.length===1?pick(l[0]):go(v)}
-$('langin').oninput=function(){chips(this.value)};
-$('langin').onkeydown=function(e){if(e.key==='Enter')submit()};
-$('langgo').onclick=submit;
 (function(){var r=$('mag'),sim=$('sim'),C=['#2f9e6f','#6aa81e','#c59a00','#e8890c','#e4570c','#d9322f','#d6336c'];
 function f(x){return x>=100?'×'+Math.round(x).toLocaleString('tr-TR'):x>=1?'×'+x.toLocaleString('tr-TR',{maximumFractionDigits:1}):'1/'+Math.round(1/x).toLocaleString('tr-TR')}
 function up(){var m=parseFloat(r.value),i=m<3?0:Math.min(6,Math.floor(m)-2);
@@ -434,7 +429,7 @@ addEventListener('scroll',function(){var c=window.pageYOffset||0;
   if(c<80||!$('langpanel').hidden||c<y-4)h.classList.remove('hide');else if(c>y+4)h.classList.add('hide');
   y=c},{passive:true});
 h.addEventListener('focusin',function(){h.classList.remove('hide')})})();
-$('langbtn').onclick=function(){var p=$('langpanel');p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden){chips('');$('langin').focus()}};
+$('langbtn').onclick=function(){var p=$('langpanel');p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)chips('')};
 </script>
 </body>
 </html>
