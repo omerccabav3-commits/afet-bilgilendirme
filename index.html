@@ -322,11 +322,6 @@ section.tp{padding:0 0 60px}
     <p class="lead">Bu numaralar ücretsizdir ve her telefondan aranabilir.</p>
     <div class="nums">
       <div class="num big"><b>112</b><span>Acil çağrı merkezi: ambulans, itfaiye, polis ve jandarma için tek numara</span></div>
-      <div class="num"><b>110</b><span>İtfaiye</span></div>
-      <div class="num"><b>177</b><span>Orman yangını ihbar</span></div>
-      <div class="num"><b>155</b><span>Polis imdat</span></div>
-      <div class="num"><b>156</b><span>Jandarma imdat</span></div>
-      <div class="num"><b>114</b><span>Zehir danışma</span></div>
     </div>
   </div>
 </section>
@@ -334,8 +329,8 @@ section.tp{padding:0 0 60px}
 
 <footer>
   <div class="wrap">
-    <p>Afet Bilgilendirme Sistemi: Coğrafya dersi ilçe projesi</p>
-    <p>Hazırlayan: Ömer CABA, Çemberlitaş Okulları, Bağcılar</p>
+    <p>AFETLERE KARŞI HAZIRLIK VE MÜCADELE TEMALI PROJE YARIŞMASI</p>
+    <p>Hazırlayan: Özel Çemberlitaş Koleji Anadolu Lisesi</p>
     <p>Bu sayfa genel bilgilendirme amaçlıdır. Güncel uyarılar ve resmi talimatlar için resmi kaynakları takip edin:</p>
     <p><a href="https://www.afad.gov.tr" target="_blank" rel="noopener">afad.gov.tr</a></p>
   </div>
@@ -405,7 +400,7 @@ async function go(name){
   for(var i=0;i<src.length;i+=40)chunks.push(src.slice(i,i+40));
   busy=true;msg.textContent='Çevriliyor… / Translating…';
   try{
-    var res=await Promise.all(chunks.map(function(c){return sample.json('You translate the interface text of a disaster-safety information website from Turkish into this language: '+name+'. Reply with ONLY JSON like {"lang":"BCP-47 code","dir":"ltr or rtl","items":[...]}, where items holds exactly '+c.length+' translated strings in the same order. Keep numbers and proper names (Ömer CABA, Çemberlitaş Okulları, Bağcılar, AFAD) unchanged. If that is not a real language, reply {"error":true}.\nInput: '+JSON.stringify(c))}));
+    var res=await Promise.all(chunks.map(function(c){return sample.json('You translate the interface text of a disaster-safety information website from Turkish into this language: '+name+'. Reply with ONLY JSON like {"lang":"BCP-47 code","dir":"ltr or rtl","items":[...]}, where items holds exactly '+c.length+' translated strings in the same order. Keep numbers and proper names (Özel Çemberlitaş Koleji Anadolu Lisesi, AFAD) unchanged. If that is not a real language, reply {"error":true}.\nInput: '+JSON.stringify(c))}));
     res.forEach(function(r,i){if(!r||r.error||!Array.isArray(r.items)||r.items.length!==chunks[i].length)throw new Error('bad')});
     var out=[].concat.apply([],res.map(function(r){return r.items.map(String)})),k=nodes.length;
     nodes.forEach(function(n,i){n.nodeValue=out[i]});
