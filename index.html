@@ -383,7 +383,6 @@ function update(){
   document.getElementById("count").textContent=n===ITEMS.length?L.done:n+" / "+ITEMS.length+" "+L.pcs;
 }
 buildList();
-var LANGS=[['English','English','İngilizce']];
 var $=function(i){return document.getElementById(i)},nodes=[],busy=false,ODATA=JSON.parse(JSON.stringify(DATA)),OITEMS=ITEMS.slice(),OL=Object.assign({},L),OTITLE=document.title;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function collect(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,r=[];while(n=w.nextNode()){var t=n.nodeValue.trim(),p=n.parentNode;if(!t||/^[\d\s]+$/.test(t)||/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest('#tabs,#panel,#list,#count,#langpanel,#langbtn,.dyn'))continue;r.push(n)}return r}
@@ -414,7 +413,7 @@ async function go(name){
 }
 function pick(l){l[1]==='Turkish'?reset():go(l[1])}
 function chips(f){var h=$('chips');h.innerHTML='';var q=(f||'').trim().toLowerCase();
-  var list=[['Türkçe','Turkish','Türkçe']].concat(LANGS).filter(function(l){return !q||l.join(' ').toLowerCase().indexOf(q)>-1});
+  var list=[['Türkçe','Turkish','Türkçe'],['English','English','İngilizce']];
   list.forEach(function(l){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=l[0];b.onclick=function(){pick(l)};h.appendChild(b)});return list}
 (function(){var r=$('mag'),sim=$('sim'),C=['#2f9e6f','#6aa81e','#c59a00','#e8890c','#e4570c','#d9322f','#d6336c'];
 function f(x){return x>=100?'×'+Math.round(x).toLocaleString('tr-TR'):x>=1?'×'+x.toLocaleString('tr-TR',{maximumFractionDigits:1}):'1/'+Math.round(1/x).toLocaleString('tr-TR')}
