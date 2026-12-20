@@ -1,15 +1,496 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Geçici bakım</title>
-  <style>
-    body { font: 18px system-ui, sans-serif; text-align: center; padding: 15vh 1rem; color: #14253a; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Afet Bilgilendirme Sistemi</title>
+<meta name="claude:search" content="Türkçe afet bilgilendirme sitesi. Deprem, sel, yangın ve heyelan için önce, sırasında ve sonra yapılacakları anlatır; işaretlenebilir afet çantası listesi ve acil durum numaraları içerir. Okul ve ilçe projesi için hazırlanmış klasik düzenli, modern görünümlü bir bilgi sayfasıdır.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛟%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f6f9;--surface:#ffffff;--ink:#14253a;--muted:#55657a;--line:#d9e0ea;
+  --navy:#12263f;--navy2:#1c3a5e;--accent:#e4570c;--accent-ink:#ffffff;--teal:#13806f;--blue:#1f5fa8;
+  --f-head:"Bitter",Georgia,"Times New Roman",serif;--f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1724;--surface:#16243a;--ink:#e8eef6;--muted:#9fb0c5;--line:#2a3d58;--accent:#ff7a33;--teal:#3cc4ad;--blue:#6fa8e8}
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1724;--surface:#16243a;--ink:#e8eef6;--muted:#9fb0c5;--line:#2a3d58;--accent:#ff7a33;--teal:#3cc4ad;--blue:#6fa8e8}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.strip{background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px;text-align:center;padding:6px 12px}
+.strip a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px/1.1 var(--f-head);color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px;flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:6px}
+nav a:hover{background:var(--bg)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px}
+.hero h1{font:800 clamp(32px,5vw,50px)/1.12 var(--f-head);margin:0 0 16px;letter-spacing:-.01em}
+.hero p{color:#c9d6e6;margin:0 0 26px;max-width:46ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:6px;border:2px solid transparent}
+.btn.main{background:var(--accent);color:#fff}
+.btn.alt{border-color:#5b7699;color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.steps{display:grid;gap:12px}
+.step{display:flex;align-items:center;gap:18px;background:var(--navy2);border-left:6px solid var(--accent);border-radius:8px;padding:16px 20px}
+.step svg{width:52px;height:52px;flex:none}
+.step b{display:block;font:800 26px/1.1 var(--f-head)}
+.step span{color:#c9d6e6;font-size:15px}
+section{padding:60px 0}
+section.alt{background:var(--surface);border-block:1px solid var(--line)}
+h2{font:800 clamp(26px,3.6vw,34px)/1.2 var(--f-head);margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 28px;max-width:62ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{font:700 16px var(--f-body);color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:9px 20px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.col{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:8px;padding:20px 22px}
+.col h3{font:700 20px var(--f-head);margin:0 0 10px}
+.col ul{margin:0;padding-left:20px}
+.col li{margin:0 0 8px}
+.col.b1{--c:var(--blue)}.col.b2{--c:var(--accent)}.col.b3{--c:var(--teal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.small{color:var(--muted);font-size:15px;margin:0 0 16px}
+.check{list-style:none;margin:0;padding:0}
+.check label{display:flex;gap:12px;align-items:center;padding:11px 14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+section.alt .check label{background:var(--bg)}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.num{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.num b{display:block;font:800 32px/1 var(--f-head);color:var(--accent)}
+.num span{font-size:15px;color:var(--muted)}
+.num.big{grid-column:1/-1;background:var(--navy);border-color:var(--navy)}
+.num.big b{font-size:44px;color:#ff9a5c}
+.num.big span{color:#c9d6e6}
+.plan{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.plan li{counter-increment:p;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px 18px 16px 58px;position:relative}
+.plan li::before{content:counter(p);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font:700 16px/30px var(--f-head);text-align:center}
+.plan b{display:block}
+footer{background:var(--navy);color:#c9d6e6;padding:34px 0;font-size:15px}
+footer a{color:#ff9a5c}
+footer p{margin:0 0 6px}
+@media (max-width:820px){
+  .hero .wrap,.two,.cols,.plan{grid-template-columns:1fr}
+  .hero .wrap{padding-top:40px;padding-bottom:40px;gap:28px}
+  section{padding:44px 0}
+}
+.langbtn{font:700 15px var(--f-body);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.langbtn:hover{border-color:var(--accent)}
+header{transition:transform .25s ease}
+header.hide{transform:translateY(-110%)}
+@media (prefers-reduced-motion:reduce){header{transition:none}}
+.langpanel{border-top:1px solid var(--line);background:var(--bg);padding:14px 0}
+.langpanel[hidden]{display:none}
+.lbl{display:block;font-weight:700;margin-bottom:6px}
+.langrow{display:flex;gap:10px;flex-wrap:wrap}
+.langrow input{flex:1 1 220px;font:400 17px var(--f-body);padding:10px 14px;border:2px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.langrow .btn{border:0;cursor:pointer;font:700 16px var(--f-body)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+.chip{font:600 15px var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+[dir=rtl] .step{border-left:0;border-right:6px solid var(--accent)}
+[dir=rtl] .plan li{padding:16px 58px 16px 18px}
+[dir=rtl] .plan li::before{left:auto;right:16px}
+[dir=rtl] .col ul{padding-left:0;padding-right:20px}
+section.tp{padding:0 0 60px}
+.callout{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:10px;border-left:6px solid var(--accent);padding:28px 30px}
+.callout h2{color:#fff;margin:0 0 6px}
+.callout p{color:#c9d6e6;margin:0;max-width:54ch}
+.callout .btns{flex:none}
+.tp .small{margin:12px 0 0}
+[dir=rtl] .callout{border-left:0;border-right:6px solid var(--accent)}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.simctl{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:24px}
+.maglabel{color:var(--muted);font-weight:600}
+.mag{font:800 64px/1.1 var(--f-head);color:var(--lc)}
+.simctl input[type=range]{width:100%;accent-color:var(--accent);margin:14px 0 2px}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.st{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.st b{display:block;font:800 24px/1.2 var(--f-head)}
+.st span{font-size:14px;color:var(--muted);line-height:1.3;display:block}
+.ripple{position:relative;height:300px;display:grid;place-items:center;overflow:hidden}
+.ripple i{position:absolute;width:var(--d,200px);height:var(--d,200px);border-radius:50%;border:3px solid var(--lc);opacity:0;animation:rp 3s ease-out infinite}
+.ripple i:nth-child(2){animation-delay:1s}
+.ripple i:nth-child(3){animation-delay:2s}
+.ripple b{width:18px;height:18px;border-radius:50%;background:var(--lc);position:relative}
+@keyframes rp{from{transform:scale(.1);opacity:.9}to{transform:scale(1);opacity:0}}
+.city{position:absolute;z-index:1;bottom:18px;width:min(100%,360px);height:auto;overflow:visible;pointer-events:none}
+.city-ground{stroke:var(--muted);stroke-width:2}
+.building{animation:building-shake var(--shake-duration,1.4s) ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.building:nth-of-type(2){animation-delay:-.08s}
+.building:nth-of-type(3){animation-delay:-.16s}
+.building-body{transform-box:fill-box;transform-origin:center bottom;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.building-face{fill:var(--surface);stroke:var(--navy2);stroke-width:3;stroke-linejoin:round}
+.building-roof{fill:var(--accent);stroke:var(--navy2);stroke-width:3;stroke-linejoin:round}
+.building-window{fill:var(--blue)}
+.building-door{fill:var(--navy2)}
+.building-crack{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .25s}
+.building.is-damaged .building-body{transform:rotate(var(--lean,2deg)) translateY(2px)}
+.building.is-damaged .building-crack,.building.is-collapsed .building-crack{opacity:1}
+.building.is-collapsed .building-body{transform:translate(var(--fall-x,8px),15px) rotate(var(--fall-angle,12deg)) scale(.9,.72)}
+.city-status{margin:0;text-align:center;color:var(--muted);font-size:14px}
+@keyframes building-shake{0%,100%{transform:translateX(var(--shake-left,-.5px)) rotate(var(--shake-left-angle,-.2deg))}50%{transform:translateX(var(--shake-right,.5px)) rotate(var(--shake-right-angle,.2deg))}}
+.lv{border-left:6px solid var(--lc);padding:4px 0 4px 16px;margin:8px 0 0}
+.lv[hidden]{display:none}
+.lv h3{font:700 22px var(--f-head);margin:0 0 4px}
+.lv p{margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:8px;padding:20px 22px}
+.card h3{font:700 20px var(--f-head);margin:0 0 10px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:0 0 8px}
+[dir=rtl] .lv{border-left:0;border-right:6px solid var(--lc);padding:4px 16px 4px 0}
+[dir=rtl] .card ul{padding-left:0;padding-right:20px}
+@media (max-width:820px){.sim,.cards{grid-template-columns:1fr}.mag{font-size:52px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog i{transition:none}.ripple i{animation:none;opacity:.35;transform:none}.building{animation:none}.building-body,.building-crack{transition:none}}
+</style>
 </head>
 <body>
-  <h1>Geçici bakımdayız</h1>
-  <p>Sitemiz kısa süreliğine bakımda. Lütfen daha sonra tekrar ziyaret edin.</p>
+<div class="strip"><a href="tel:112">Acil durumda 112 numaralı hattı arayın.</a></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Afet Bilgilendirme Sistemi ana sayfa">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.500 12-15V7z" fill="var(--navy)"/><path d="M16 9v9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="22.500" r="1.800" fill="#ff9a5c"/></svg>
+      Afet Bilgilendirme Sistemi
+    </a>
+    <nav aria-label="Ana menü">
+      <a href="#afetler">Afetler</a>
+      <a href="#toplanma">Toplanma alanı</a>
+      <a href="#canta">Afet çantası</a>
+      <a href="#plan">Aile planı</a>
+      <a href="#numaralar">Acil numaralar</a>
+    </nav>
+    <button class="langbtn" id="langbtn" type="button" aria-expanded="false" aria-controls="langpanel">🌐 Dil / Language</button>
+  </div>
+  <div class="langpanel" id="langpanel" hidden><div class="wrap">
+    <label class="lbl">Dil seçin / Choose language</label>
+    <div class="chips" id="chips"></div>
+    <p class="small" id="langmsg" role="status"></p>
+  </div></div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Afet olmadan önce hazırlan, afet anında doğru davran.</h1>
+      <p>Bu sayfa ilçemizde yaşayan herkes için hazırlandı. Deprem, sel, yangın ve heyelanda ne yapılacağını, afet çantasında neler olması gerektiğini ve kimi arayacağınızı tek yerde bulabilirsiniz.</p>
+      <div class="btns">
+        <a class="btn main" href="#afetler">Afet rehberine bak</a>
+        <a class="btn alt" href="#canta">Çantanı hazırla</a>
+      </div>
+    </div>
+    <div class="steps" aria-label="Deprem anında üç adım">
+      <div class="step">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="12" r="6" fill="#ff9a5c"/><path d="M26 20v14M18 44l8-10 8 10M26 36l-9 4M26 36l9 4" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Çök</b><span>Olduğun yerde yere çök.</span></div>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="14" width="40" height="7" rx="2" fill="#fff"/><path d="M12 21v23M40 21v23" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="36" r="5" fill="#ff9a5c"/></svg>
+        <div><b>Kapan</b><span>Başını ve boynunu koru, sağlam masanın altına gir.</span></div>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M10 40c0-8 5-8 8-14l4-10c1-3 5-2 4 1l-2 8h12c4 0 5 4 3 8l-3 9z" fill="none" stroke="#fff" stroke-width="3.500" stroke-linejoin="round"/><circle cx="42" cy="10" r="5" fill="#ff9a5c"/></svg>
+        <div><b>Tutun</b><span>Korunduğun şeye tutun, sarsıntı bitene kadar bekle.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="afetler">
+  <div class="wrap">
+    <h2>Afet türüne göre ne yapmalı?</h2>
+    <p class="lead">Bir afet türü seç. Önce, sırasında ve sonra yapılması gerekenleri görürsün.</p>
+    <div class="tabs" role="tablist" aria-label="Afet türleri" id="tabs"></div>
+    <div class="cols" id="panel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="toplanma" class="tp">
+  <div class="wrap">
+    <div class="callout">
+      <div>
+        <h2>Sana en yakın toplanma alanı</h2>
+        <p>Afet anında nereye gideceğini önceden öğren. Düğmeye basınca harita uygulaman açılır ve bulunduğun yere yakın acil toplanma alanlarını gösterir.</p>
+      </div>
+      <div class="btns">
+        <a class="btn main" href="https://www.google.com/maps/search/?api=1&amp;query=acil%20toplanma%20alan%C4%B1" target="_blank" rel="noopener">📍 Bana en yakın alanı göster</a>
+      </div>
+    </div>
+    <p class="small">Cihazında konum izninin açık olması gerekir. Haritadaki sonuçlar yol tarifi için kullanışlıdır, resmi ve güncel liste için AFAD ve belediye duyurularına da bak.</p>
+  </div>
+</section>
+
+<section id="canta" class="alt">
+  <div class="wrap two">
+    <div>
+      <h2>Afet çantası kontrol listesi</h2>
+      <p class="lead">Çanta kapının yanında, kolay ulaşılır bir yerde dursun. Hazırladığın her şeyi işaretle.</p>
+      <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="fill"></i></div>
+      <p class="small" id="count"></p>
+    </div>
+    <ul class="check" id="list"></ul>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <h2>Aile afet planı</h2>
+    <p class="lead">Afet anında herkes aynı şeyi bilirse karışıklık azalır. Bu dört şeyi ailenle konuşun.</p>
+    <ol class="plan">
+      <li><b>Toplanma alanını öğrenin</b>Mahallenizin toplanma alanını bulun ve oraya nasıl gidileceğini bir kez birlikte yürüyerek görün.</li>
+      <li><b>Buluşma noktası belirleyin</b>Evden ayrı düşerseniz bir araya geleceğiniz bir yer ve şehir dışından bir irtibat kişisi seçin.</li>
+      <li><b>Vanaların yerini bilin</b>Elektrik sigortası, doğalgaz ve su vanasını herkes kapatabilmeli.</li>
+      <li><b>Yılda iki kez tatbikat yapın</b>Çök-kapan-tutun hareketini ve evden çıkış yolunu deneyin, çantayı kontrol edin.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="simulasyon" class="alt">
+  <div class="wrap">
+    <h2>Deprem büyüklüğü simülasyonu</h2>
+    <p class="lead">Kaydırıcıyı oynatarak büyüklük arttıkça sarsıntının ve açığa çıkan enerjinin nasıl değiştiğini gör.</p>
+    <div class="sim" id="sim">
+      <div class="simctl">
+        <label class="maglabel" for="mag">Deprem büyüklüğü</label>
+        <div class="mag dyn" id="mv" aria-live="polite">7,0</div>
+        <input type="range" id="mag" min="2" max="9" step="0.1" value="7">
+        <div class="scale"><span>2</span><span>9</span></div>
+        <div class="stats">
+          <div class="st"><b class="dyn" id="se"></b><span>Enerji (5,0 büyüklüğündeki depreme göre)</span></div>
+          <div class="st"><b class="dyn" id="sa"></b><span>Sarsıntı genliği (5,0 büyüklüğündeki depreme göre)</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="ripple" id="rip" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <svg class="city" id="city" viewBox="0 0 360 190" role="presentation">
+            <path class="city-ground" d="M12 169H348"/>
+            <g class="building" data-damage="4.7" data-collapse="6.1" style="--lean:-3deg;--fall-x:-9px;--fall-angle:-14deg">
+              <g class="building-body">
+                <path class="building-roof" d="M28 119 62 91l34 28z"/>
+                <rect class="building-face" x="34" y="118" width="56" height="51" rx="2"/>
+                <rect class="building-window" x="43" y="128" width="12" height="12" rx="1"/><rect class="building-window" x="68" y="128" width="12" height="12" rx="1"/>
+                <rect class="building-door" x="56" y="146" width="12" height="23" rx="1"/>
+                <path class="building-crack" d="M61 120 56 135l7 5-6 10"/>
+              </g>
+            </g>
+            <g class="building" data-damage="5.3" data-collapse="7.1" style="--lean:2deg;--fall-x:8px;--fall-angle:11deg">
+              <g class="building-body">
+                <path class="building-roof" d="M119 77h66l-5 9h-56z"/>
+                <rect class="building-face" x="124" y="86" width="56" height="83" rx="2"/>
+                <path class="building-window" d="M134 97h12v12h-12zm24 0h12v12h-12zm-24 23h12v12h-12zm24 0h12v12h-12zm-24 23h12v12h-12zm24 0h12v12h-12z"/>
+                <path class="building-crack" d="m153 89-5 19 8 7-7 15 6 8-5 18"/>
+              </g>
+            </g>
+            <g class="building" data-damage="5.8" data-collapse="8.1" style="--lean:-2deg;--fall-x:-7px;--fall-angle:-10deg">
+              <g class="building-body">
+                <path class="building-roof" d="M233 101h67v8h-67z"/>
+                <rect class="building-face" x="238" y="109" width="57" height="60" rx="2"/>
+                <path class="building-window" d="M248 120h12v12h-12zm24 0h12v12h-12zm-24 23h12v12h-12zm24 0h12v12h-12z"/>
+                <path class="building-crack" d="m270 111-6 17 7 8-8 12 5 7-4 12"/>
+              </g>
+            </g>
+          </svg>
+          <b></b>
+        </div>
+        <p class="city-status dyn" id="building-status" aria-live="polite"></p>
+        <div class="lv" hidden><h3>Hissedilmez</h3><p>Genellikle insanlar tarafından hissedilmez, yalnızca sismograf gibi aletlerle kaydedilir.</p></div>
+        <div class="lv" hidden><h3>Hafif</h3><p>Özellikle üst katlarda hissedilebilir. Hasar çok nadirdir.</p></div>
+        <div class="lv" hidden><h3>Orta derecede hafif</h3><p>Eşyalar sallanır, camlar titrer. Hafif hasar mümkündür ama genellikle ciddi zarar olmaz.</p></div>
+        <div class="lv" hidden><h3>Orta</h3><p>Dayanıksız ve eski yapılarda hasar oluşabilir. Yakın çevrede net hissedilir.</p></div>
+        <div class="lv" hidden><h3>Güçlü</h3><p>Yerleşim yerlerinde ciddi hasara yol açabilir. Etkisi onlarca kilometreye yayılır.</p></div>
+        <div class="lv" hidden><h3>Çok güçlü</h3><p>Geniş bir alanda büyük hasar ve can kaybı riski vardır. Çok uzak yerlerden bile hissedilebilir.</p></div>
+        <div class="lv" hidden><h3>Yıkıcı</h3><p>Çok geniş bir bölgede yıkıcı etki yapabilir. Bu büyüklükteki depremler dünyada nadir görülür.</p></div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:18px">Büyüklük 1 arttığında sarsıntı genliği 10 kat, enerji yaklaşık 31,6 kat artar. Gerçek hasar yalnızca büyüklüğe değil; derinliğe, uzaklığa, zemine ve yapının kalitesine de bağlıdır. Bu bölüm eğitim amaçlı basit bir simülasyondur.</p>
+  </div>
+</section>
+
+<section id="ozel">
+  <div class="wrap">
+    <h2>Özel ihtiyaçları olanlar için hazırlık</h2>
+    <p class="lead">Afet hazırlığı herkes için aynı değildir. Aşağıdaki gruplar için ek önlemler gerekir. Çevrende yardıma ihtiyacı olabilecek komşularını tanı ve afet planına onları da kat.</p>
+    <div class="cards">
+      <div class="card"><h3>Yaşlılar</h3><ul>
+        <li>Düzenli kullanılan ilaçlardan en az 3 günlük yedek ayırın, ilaç listesini çantaya koyun.</li>
+        <li>Gözlük, işitme cihazı ve bastonun yedeğini ya da yerini hazır tutun, yedek pil bulundurun.</li>
+        <li>Yatağın yanına fener, düdük ve kapalı ayakkabı koyun.</li>
+        <li>Komşularla birbirinizi kontrol etmek için önceden anlaşın.</li>
+      </ul></div>
+      <div class="card"><h3>Engelli bireyler</h3><ul>
+        <li>Evdeki çıkış yolunu açık tutun; tekerlekli sandalye ve yürüteç rahat geçebilmeli.</li>
+        <li>Görme engelliler için ev düzenini sabit tutun, çanta ve düdüğün yerini herkes bilsin.</li>
+        <li>İşitme engelliler için titreşimli veya ışıklı uyarı cihazı, kâğıt ve kalem bulundurun.</li>
+        <li>Size yardım edecek kişileri önceden belirleyin ve planı onlarla paylaşın.</li>
+      </ul></div>
+      <div class="card"><h3>Bebekli aileler ve çocuklar</h3><ul>
+        <li>Mama, bez, biberon ve yedek kıyafeti çantaya koyun, son kullanma tarihlerini kontrol edin.</li>
+        <li>Çocuğa çök-kapan-tutun hareketini oyun gibi öğretin.</li>
+        <li>Çocuğun cebine adını ve yakınlarının telefonunu yazan bir kart koyun.</li>
+        <li>Sakinleştirmek için sevdiği küçük bir oyuncağı çantada tutun.</li>
+      </ul></div>
+      <div class="card"><h3>Kronik hastalığı olanlar</h3><ul>
+        <li>Hastalığınızı ve kullandığınız ilaçları yazan bir kartı yanınızda taşıyın.</li>
+        <li>İlaç ve tıbbi cihazlar için yedek planı doktorunuzla ve eczacınızla önceden konuşun.</li>
+        <li>Elektrikle çalışan cihazlar için yedek pil veya güç kaynağı bulundurun.</li>
+        <li>Sağlık ekiplerine hastalığınızı hemen söyleyebilmek için bilgilerinizi hazır tutun.</li>
+      </ul></div>
+      <div class="card"><h3>Evcil hayvan sahipleri</h3><ul>
+        <li>Hayvanınız için mama, su, tasma ve taşıma kabını çantaya ekleyin.</li>
+        <li>Aşı kartı ve kimlik veya çip bilgilerini yanınızda bulundurun.</li>
+        <li>Toplanma alanlarında hayvan kabul kuralları değişebilir, yetkililerden önceden öğrenin.</li>
+        <li>Hayvanınızı da çök-kapan-tutun anında güvenli bir yere almayı planlayın.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="numaralar" class="alt">
+  <div class="wrap">
+    <h2>Acil durum numaraları</h2>
+    <p class="lead">Bu numaralar ücretsizdir ve her telefondan aranabilir.</p>
+    <div class="nums">
+      <div class="num big"><b>112</b><span>Acil çağrı merkezi: ambulans, itfaiye, polis ve jandarma için tek numara</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>AFETLERE KARŞI HAZIRLIK VE MÜCADELE TEMALI PROJE YARIŞMASI</p>
+    <p>Hazırlayan: Özel Çemberlitaş Koleji Anadolu Lisesi</p>
+    <p>Bu sayfa genel bilgilendirme amaçlıdır. Güncel uyarılar ve resmi talimatlar için resmi kaynakları takip edin:</p>
+    <p><a href="https://www.afad.gov.tr" target="_blank" rel="noopener">afad.gov.tr</a></p>
+  </div>
+</footer>
+
+<script>
+var DATA=[
+ {n:"Deprem",o:["Kitaplık, dolap gibi ağır eşyaları duvara sabitleyin.","Evde güvenli yerleri belirleyin: sağlam masa altı, iç duvar yanı.","Elektrik, doğalgaz ve su vanalarının yerini öğrenin.","Afet çantanızı hazırlayın ve aile buluşma noktasını konuşun."],
+  s:["Çök-kapan-tutun yapın, sarsıntı bitene kadar yerinizde kalın.","Cam, ayna ve devrilebilecek eşyalardan uzak durun.","Asansör kullanmayın.","Dışarıdaysanız bina, direk ve kablolardan uzak, açık bir alana geçin."],
+  a:["Sarsıntı bitince sakin olun, kendinizi ve yanınızdakileri kontrol edin.","Gaz kokusu varsa pencereleri açın, kibrit ve çakmak kullanmayın.","Binadan merdivenle çıkın ve toplanma alanına gidin.","Artçı sarsıntılara hazırlıklı olun, resmi duyuruları takip edin."]},
+ {n:"Sel",o:["Dere yatağı ve alçak noktalara yapı yapılmaması gerektiğini bilin.","Önemli belgeleri su geçirmez bir poşette saklayın.","Meteorolojik uyarıları takip edin."],
+  s:["Hemen yüksek bir yere çıkın.","Akan suyun içinden yürümeyin ya da araçla geçmeyin; az derin hızlı su bile sizi sürükleyebilir.","Elektrikli aletlere ıslak elle dokunmayın.","Alt geçit ve bodrum katlarından uzak durun."],
+  a:["Yetkililer izin verene kadar eve dönmeyin.","Sele maruz kalan yiyecek ve içme suyunu tüketmeyin.","Elektrik ve doğalgaz tesisatını kontrol ettirmeden kullanmayın."]},
+ {n:"Yangın",o:["Evinize duman dedektörü takın.","Kaçış yolunuzu ve ikinci çıkışı bilin.","Ormanlık alanda ateş yakmayın, sigara izmaritini söndürmeden atmayın."],
+  s:["Hemen 110 (orman yangınında 177) veya 112'yi arayın.","Dumanlı ortamda yere yakın hareket edin, ağzınızı ıslak bezle kapatın.","Kapıyı açmadan önce elinizin tersiyle sıcaklığını kontrol edin.","Asansör kullanmayın."],
+  a:["İtfaiye izin vermeden binaya girmeyin.","Hasar gören elektrik ve gaz tesisatını kontrol ettirin.","Yaralanan varsa sağlık ekiplerine haber verin."]},
+ {n:"Heyelan",o:["Eğimli arazide yeni çatlak, eğilmiş ağaç ve direk gibi işaretleri takip edin.","Şiddetli yağıştan sonra yamaçlara yakın yerlerde dikkatli olun."],
+  s:["Hareket yönüne dik doğrultuda, güvenli ve yüksek bir yere kaçın.","Gürleme ve çatırdama sesi duyarsanız hemen bölgeyi terk edin."],
+  a:["Heyelan bölgesine geri dönmeyin.","Durumu 112 veya AFAD'a bildirin.","Yetkililerin yönlendirmelerini bekleyin."]}
+];
+var ITEMS=["Su (kişi başı 3 günlük)","Uzun ömürlü, hazır yiyecekler","İlk yardım çantası","El feneri ve yedek pil","Pilli veya şarjlı radyo","Düdük","Powerbank ve şarj kablosu","Kimlik ve önemli belge kopyaları","Kişisel ilaçlar","Battaniye ve yedek kıyafet","Biraz nakit para","Hijyen malzemeleri"];
+var tabs=document.getElementById("tabs"),panel=document.getElementById("panel");
+function li(a){return a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")}
+function show(i){
+  var d=DATA[i];
+  cur=i;panel.innerHTML='<div class="col b1"><h3>'+esc(L.o)+'</h3><ul>'+li(d.o)+'</ul></div><div class="col b2"><h3>'+esc(L.s)+'</h3><ul>'+li(d.s)+'</ul></div><div class="col b3"><h3>'+esc(L.a)+'</h3><ul>'+li(d.a)+'</ul></div>';
+  [].forEach.call(tabs.children,function(b,j){b.setAttribute("aria-selected",j===i?"true":"false")});
+}
+var cur=0,L={o:"Önce",s:"Sırasında",a:"Sonra",done:"Çantan hazır. Düzenli olarak kontrol etmeyi unutma.",pcs:"parça hazır"};
+function renderTabs(){tabs.innerHTML="";DATA.forEach(function(d,i){
+  var b=document.createElement("button");b.className="tab";b.type="button";b.setAttribute("role","tab");b.textContent=d.n;
+  b.onclick=function(){show(i)};tabs.appendChild(b);
+})}
+renderTabs();show(0);
+
+var saved={};
+try{saved=JSON.parse(localStorage.getItem("canta")||"{}")||{}}catch(e){saved={}}
+var list=document.getElementById("list");
+function buildList(){list.innerHTML="";ITEMS.forEach(function(t,i){
+  var l=document.createElement("li");
+  l.innerHTML='<label><input type="checkbox"><span></span></label>';
+  l.querySelector("span").textContent=t;
+  var c=l.querySelector("input");c.checked=!!saved[i];
+  c.onchange=function(){saved[i]=c.checked;try{localStorage.setItem("canta",JSON.stringify(saved))}catch(e){}update()};
+  list.appendChild(l);
+});update()}
+function update(){
+  var n=list.querySelectorAll("input:checked").length,p=Math.round(n/ITEMS.length*100);
+  document.getElementById("fill").style.width=p+"%";
+  document.getElementById("bar").setAttribute("aria-valuenow",p);
+  document.getElementById("count").textContent=n===ITEMS.length?L.done:n+" / "+ITEMS.length+" "+L.pcs;
+}
+buildList();
+var $=function(i){return document.getElementById(i)},nodes=[],busy=false,ODATA=JSON.parse(JSON.stringify(DATA)),OITEMS=ITEMS.slice(),OL=Object.assign({},L),OTITLE=document.title;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function collect(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,r=[];while(n=w.nextNode()){var t=n.nodeValue.trim(),p=n.parentNode;if(!t||/^[\d\s]+$/.test(t)||/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest('#tabs,#panel,#list,#count,#langpanel,#langbtn,.dyn'))continue;r.push(n)}return r}
+function flat(){var a=[];ODATA.forEach(function(d){a.push(d.n);a=a.concat(d.o,d.s,d.a)});return a.concat(OITEMS,[OL.o,OL.s,OL.a,OL.done,OL.pcs,OTITLE])}
+function view(){renderTabs();show(cur);buildList()}
+function reset(){nodes.forEach(function(n){n.nodeValue=n.__o});DATA=JSON.parse(JSON.stringify(ODATA));ITEMS=OITEMS.slice();L=Object.assign({},OL);document.title=OTITLE;document.documentElement.lang='tr';document.documentElement.dir='ltr';view();$('langmsg').textContent=''}
+async function go(name){
+  var msg=$('langmsg');if(busy)return;
+  var sample=window.claude?await claude.use('sample'):null;
+  if(!sample){msg.textContent='Çeviri bu görünümde kullanılamıyor; tarayıcınızın çeviri özelliğini deneyin. / Translation is unavailable here; try your browser translate feature.';return}
+  if(!nodes.length){nodes=collect();nodes.forEach(function(n){n.__o=n.nodeValue})}
+  var src=nodes.map(function(n){return n.__o.trim()}).concat(flat()),chunks=[];
+  for(var i=0;i<src.length;i+=40)chunks.push(src.slice(i,i+40));
+  busy=true;msg.textContent='Çevriliyor… / Translating…';
+  try{
+    var res=await Promise.all(chunks.map(function(c){return sample.json('You translate the interface text of a disaster-safety information website from Turkish into this language: '+name+'. Reply with ONLY JSON like {"lang":"BCP-47 code","dir":"ltr or rtl","items":[...]}, where items holds exactly '+c.length+' translated strings in the same order. Keep numbers and proper names (Özel Çemberlitaş Koleji Anadolu Lisesi, AFAD) unchanged. If that is not a real language, reply {"error":true}.\nInput: '+JSON.stringify(c))}));
+    res.forEach(function(r,i){if(!r||r.error||!Array.isArray(r.items)||r.items.length!==chunks[i].length)throw new Error('bad')});
+    var out=[].concat.apply([],res.map(function(r){return r.items.map(String)})),k=nodes.length;
+    nodes.forEach(function(n,i){n.nodeValue=out[i]});
+    DATA=ODATA.map(function(d){var o={n:out[k++]};['o','s','a'].forEach(function(f){o[f]=d[f].map(function(){return out[k++]})});return o});
+    ITEMS=OITEMS.map(function(){return out[k++]});
+    L={o:out[k++],s:out[k++],a:out[k++],done:out[k++],pcs:out[k++]};document.title=out[k++];
+    var r0=res[0];if(/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(r0.lang||''))document.documentElement.lang=r0.lang;
+    document.documentElement.dir=r0.dir==='rtl'?'rtl':'ltr';
+    view();msg.textContent='✓ '+name;
+  }catch(e){msg.textContent='Çeviri yapılamadı. Dil adını kontrol edip tekrar deneyin. / Translation failed. Check the language name and try again.'}
+  finally{busy=false}
+}
+function pick(l){l[1]==='Turkish'?reset():go(l[1])}
+function chips(f){var h=$('chips');h.innerHTML='';var q=(f||'').trim().toLowerCase();
+  var list=[['Türkçe','Turkish','Türkçe'],['English','English','İngilizce']];
+  list.forEach(function(l){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=l[0];b.onclick=function(){pick(l)};h.appendChild(b)});return list}
+(function(){var r=$('mag'),sim=$('sim'),C=['#2f9e6f','#6aa81e','#c59a00','#e8890c','#e4570c','#d9322f','#d6336c'];
+function f(x){return x>=100?'×'+Math.round(x).toLocaleString('tr-TR'):x>=1?'×'+x.toLocaleString('tr-TR',{maximumFractionDigits:1}):'1/'+Math.round(1/x).toLocaleString('tr-TR')}
+function up(){var m=parseFloat(r.value),i=m<3?0:Math.min(6,Math.floor(m)-2);
+  sim.style.setProperty('--lc',C[i]);$('rip').style.setProperty('--d',(60+(m-2)*34)+'px');
+  var shake=(.35+(m-2)*.2),duration=Math.max(.24,1.4-(m-2)*.16);
+  sim.style.setProperty('--shake-left',-shake+'px');sim.style.setProperty('--shake-right',shake+'px');
+  sim.style.setProperty('--shake-left-angle',-shake*.4+'deg');sim.style.setProperty('--shake-right-angle',shake*.4+'deg');
+  sim.style.setProperty('--shake-duration',duration+'s');
+  var damaged=0,collapsed=0;
+  $('city').querySelectorAll('.building').forEach(function(b){
+    var damage=m>=Number(b.dataset.damage),fall=m>=Number(b.dataset.collapse);
+    b.classList.toggle('is-damaged',damage&&!fall);b.classList.toggle('is-collapsed',fall);
+    if(damage)damaged++;if(fall)collapsed++;
+  });
+  $('building-status').textContent=collapsed?'Temsili bina etkisi: '+collapsed+' bina yıkılmış görünüyor.':damaged?'Temsili bina etkisi: '+damaged+' binada hasar görülüyor.':'Temsili bina etkisi: binalar sallanıyor.';
+  $('mv').textContent=m.toFixed(1).replace('.',',');
+  sim.querySelectorAll('.lv').forEach(function(e,j){e.hidden=j!==i});
+  $('se').textContent=f(Math.pow(10,1.5*(m-5)));$('sa').textContent=f(Math.pow(10,m-5))}
+r.oninput=up;up()})();
+(function(){var h=document.querySelector('header'),y=0;
+addEventListener('scroll',function(){var c=window.pageYOffset||0;
+  if(c<80||!$('langpanel').hidden||c<y-4)h.classList.remove('hide');else if(c>y+4)h.classList.add('hide');
+  y=c},{passive:true});
+h.addEventListener('focusin',function(){h.classList.remove('hide')})})();
+$('langbtn').onclick=function(){var p=$('langpanel');p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)chips('')};
+</script>
 </body>
 </html>
