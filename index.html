@@ -439,33 +439,100 @@ function update(){
   document.getElementById("count").textContent=n===ITEMS.length?L.done:n+" / "+ITEMS.length+" "+L.pcs;
 }
 buildList();
-var $=function(i){return document.getElementById(i)},nodes=[],busy=false,ODATA=JSON.parse(JSON.stringify(DATA)),OITEMS=ITEMS.slice(),OL=Object.assign({},L),OTITLE=document.title;
+var $=function(i){return document.getElementById(i)},nodes=[],busy=false,english=false,ODATA=JSON.parse(JSON.stringify(DATA)),OITEMS=ITEMS.slice(),OL=Object.assign({},L),OTITLE=document.title;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function collect(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,r=[];while(n=w.nextNode()){var t=n.nodeValue.trim(),p=n.parentNode;if(!t||/^[\d\s]+$/.test(t)||/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest('#tabs,#panel,#list,#count,#langpanel,#langbtn,.dyn'))continue;r.push(n)}return r}
 function flat(){var a=[];ODATA.forEach(function(d){a.push(d.n);a=a.concat(d.o,d.s,d.a)});return a.concat(OITEMS,[OL.o,OL.s,OL.a,OL.done,OL.pcs,OTITLE])}
 function view(){renderTabs();show(cur);buildList()}
-function reset(){nodes.forEach(function(n){n.nodeValue=n.__o});DATA=JSON.parse(JSON.stringify(ODATA));ITEMS=OITEMS.slice();L=Object.assign({},OL);document.title=OTITLE;document.documentElement.lang='tr';document.documentElement.dir='ltr';view();$('langmsg').textContent=''}
+var EN={
+"Acil durumda 112 numaralı hattı arayın.":"In an emergency, call 112.",
+"Afetler":"Disasters","Toplanma alanı":"Assembly area","Afet çantası":"Emergency bag","Aile planı":"Family plan","Acil numaralar":"Emergency numbers",
+"Afet olmadan önce hazırlan, afet anında doğru davran.":"Prepare before disaster; act correctly during disaster.",
+"Bu sayfa ilçemizde yaşayan herkes için hazırlandı. Deprem, sel, yangın ve heyelanda ne yapılacağını, afet çantasında neler olması gerektiğini ve kimi arayacağınızı tek yerde bulabilirsiniz.":"This page was prepared for everyone living in our district. You can find earthquake, flood, fire and landslide guidance, emergency bag items and whom to call in one place.",
+"Afet rehberine bak":"View disaster guide","Çantanı hazırla":"Prepare your bag",
+"Deprem anında üç adım":"Three steps during an earthquake","Çök":"Drop","Olduğun yerde yere çök.":"Drop where you are.",
+"Kapan":"Cover","Başını ve boynunu koru, sağlam masanın altına gir.":"Protect your head and neck and get under a sturdy table.",
+"Tutun":"Hold On","Korunduğun şeye tutun, sarsıntı bitene kadar bekle.":"Hold on to your shelter and wait until the shaking stops.",
+"Afet türüne göre ne yapmalı?":"What should you do for each disaster?",
+"Bir afet türü seç. Önce, sırasında ve sonra yapılması gerekenleri görürsün.":"Choose a disaster type to see what to do before, during and after.",
+"Afet türleri":"Disaster types","Sana en yakın toplanma alanı":"Nearest assembly area",
+"Afet anında nereye gideceğini önceden öğren. Düğmeye basınca harita uygulaman açılır ve bulunduğun yere yakın acil toplanma alanlarını gösterir.":"Learn where to go during a disaster before it happens. The button opens your map app and shows nearby emergency assembly areas.",
+"📍 Bana en yakın alanı göster":"📍 Show my nearest area",
+"Cihazında konum izninin açık olması gerekir. Haritadaki sonuçlar yol tarifi için kullanışlıdır, resmi ve güncel liste için AFAD ve belediye duyurularına da bak.":"Location permission must be enabled on your device. Map results are useful for directions; also check AFAD and municipal announcements for the official and current list.",
+"Afet çantası kontrol listesi":"Emergency bag checklist","Çanta kapının yanında, kolay ulaşılır bir yerde dursun. Hazırladığın her şeyi işaretle.":"Keep the bag near the door in an easily accessible place. Check off everything you prepare.",
+"Aile afet planı":"Family disaster plan","Afet anında herkes aynı şeyi bilirse karışıklık azalır. Bu dört şeyi ailenle konuşun.":"If everyone knows what to do during a disaster, confusion decreases. Discuss these four points with your family.",
+"Toplanma alanını öğrenin":"Learn the assembly area","Mahallenizin toplanma alanını bulun ve oraya nasıl gidileceğini bir kez birlikte yürüyerek görün.":"Find your neighborhood's assembly area and walk the route together once.",
+"Buluşma noktası belirleyin":"Choose a meeting point","Evden ayrı düşerseniz bir araya geleceğiniz bir yer ve şehir dışından bir irtibat kişisi seçin.":"Choose a meeting place and an out-of-city contact person in case family members are separated.",
+"Vanaların yerini bilin":"Know the locations of valves","Elektrik sigortası, doğalgaz ve su vanasını herkes kapatabilmeli.":"Everyone should know how to turn off the electricity, natural gas and water.",
+"Yılda iki kez tatbikat yapın":"Practice twice a year","Çök-kapan-tutun hareketini ve evden çıkış yolunu deneyin, çantayı kontrol edin.":"Practice drop-cover-hold, the exit route and check the emergency bag.",
+"Deprem büyüklüğü simülasyonu":"Earthquake magnitude simulation","Kaydırıcıyı oynatarak büyüklük arttıkça sarsıntının ve açığa çıkan enerjinin nasıl değiştiğini gör.":"Move the slider to see how shaking and released energy change as magnitude increases.",
+"Deprem büyüklüğü":"Earthquake magnitude","Enerji (5,0 büyüklüğündeki depreme göre)":"Energy (relative to a magnitude 5.0 earthquake)","Sarsıntı genliği (5,0 büyüklüğündeki depreme göre)":"Shaking amplitude (relative to a magnitude 5.0 earthquake)",
+"Hissedilmez":"Not felt","Genellikle insanlar tarafından hissedilmez, yalnızca sismograf gibi aletlerle kaydedilir.":"Usually not felt by people and only recorded by instruments such as seismographs.",
+"Hafif":"Light","Özellikle üst katlarda hissedilebilir. Hasar çok nadirdir.":"May be felt, especially on upper floors. Damage is very rare.",
+"Orta derecede hafif":"Weak","Eşyalar sallanır, camlar titrer. Hafif hasar mümkündür ama genellikle ciddi zarar olmaz.":"Objects may shake and windows may vibrate. Minor damage is possible, but serious damage is uncommon.",
+"Orta":"Moderate","Dayanıksız ve eski yapılarda hasar oluşabilir. Yakın çevrede net hissedilir.":"Damage may occur in weak or old buildings and it is clearly felt nearby.",
+"Güçlü":"Strong","Yerleşim yerlerinde ciddi hasara yol açabilir. Etkisi onlarca kilometreye yayılır.":"May cause serious damage in populated areas and can affect areas tens of kilometers away.",
+"Çok güçlü":"Very strong","Geniş bir alanda büyük hasar ve can kaybı riski vardır. Çok uzak yerlerden bile hissedilebilir.":"Great damage and risk of casualties over a large area. It may be felt very far away.",
+"Yıkıcı":"Destructive","Çok geniş bir bölgede yıkıcı etki yapabilir. Bu büyüklükteki depremler dünyada nadir görülür.":"May be destructive across a very wide region. Earthquakes this large are rare.",
+"Büyüklük 1 arttığında sarsıntı genliği 10 kat, enerji yaklaşık 31,6 kat artar. Gerçek hasar yalnızca büyüklüğe değil; derinliğe, uzaklığa, zemine ve yapının kalitesine de bağlıdır. Bu bölüm eğitim amaçlı basit bir simülasyondur.":"For each increase of 1 in magnitude, shaking amplitude increases 10 times and energy increases about 31.6 times. Actual damage also depends on depth, distance, ground conditions and building quality. This is a simple educational simulation.",
+"Özel ihtiyaçları olanlar için hazırlık":"Preparedness for people with special needs","Afet hazırlığı herkes için aynı değildir. Aşağıdaki gruplar için ek önlemler gerekir. Çevrende yardıma ihtiyacı olabilecek komşularını tanı ve afet planına onları da kat.":"Disaster preparedness is not the same for everyone. Extra precautions are needed for the groups below. Get to know neighbors who may need help and include them in the disaster plan.",
+"Yaşlılar":"Older adults","Engelli bireyler":"People with disabilities","Bebekli aileler ve çocuklar":"Families with babies and children","Kronik hastalığı olanlar":"People with chronic illnesses","Evcil hayvan sahipleri":"Pet owners",
+"Acil durum numaraları":"Emergency numbers","Bu numaralar ücretsizdir ve her telefondan aranabilir.":"These numbers are free and can be called from every telephone.",
+"Acil çağrı merkezi: ambulans, itfaiye, polis ve jandarma için tek numara":"Emergency call center: one number for ambulance, fire, police and gendarmerie",
+"AFETLERE KARŞI HAZIRLIK VE MÜCADELE TEMALI PROJE YARIŞMASI 2027":"2027 DISASTER PREPAREDNESS AND RESPONSE PROJECT COMPETITION",
+"Okul:":"School:","Hazırlayanlar:":"Prepared by:","Bu sayfa genel bilgilendirme amaçlıdır. Güncel uyarılar ve resmi talimatlar için resmi kaynakları takip edin:":"This page provides general information. Follow official sources for current alerts and instructions:",
+"Dil seçin / Choose language":"Choose language","Türkçe":"Turkish","İngilizce":"English","Özel Çemberlitaş Koleji Afet Planı":"Çemberlitaş Private School Disaster Plan",
+"Afet Bilgilendirme Sistemi":"Disaster Information System",
+"Acil çağrı merkezi 112":"Emergency Call Center 112",
+"Düzenli kullanılan ilaçlardan en az 3 günlük yedek ayırın, ilaç listesini çantaya koyun.":"Set aside at least three days of regularly used medications and put a medication list in the bag.",
+"Gözlük, işitme cihazı ve bastonun yedeğini ya da yerini hazır tutun, yedek pil bulundurun.":"Keep spare glasses, hearing aids or walking aids ready and keep spare batteries.",
+"Yatağın yanına fener, düdük ve kapalı ayakkabı koyun.":"Place a flashlight, whistle and closed shoes beside the bed.",
+"Komşularla birbirinizi kontrol etmek için önceden anlaşın.":"Make an agreement with neighbors to check on each other.",
+"Evdeki çıkış yolunu açık tutun; tekerlekli sandalye ve yürüteç rahat geçebilmeli.":"Keep the exit route clear at home so that wheelchairs and walkers can pass.",
+"Görme engelliler için ev düzenini sabit tutun, çanta ve düdüğün yerini herkes bilsin.":"Keep the home layout fixed for people with visual impairments and make sure everyone knows where the bag and whistle are.",
+"İşitme engelliler için titreşimli veya ışıklı uyarı cihazı, kâğıt ve kalem bulundurun.":"Keep a vibrating or flashing alert device, paper and pen for people with hearing impairments.",
+"Size yardım edecek kişileri önceden belirleyin ve planı onlarla paylaşın.":"Identify people who will help you in advance and share the plan with them.",
+"Mama, bez, biberon ve yedek kıyafeti çantaya koyun, son kullanma tarihlerini kontrol edin.":"Put formula, diapers, bottles and spare clothes in the bag and check expiration dates.",
+"Çocuğa çök-kapan-tutun hareketini oyun gibi öğretin.":"Teach children drop-cover-hold in a game-like way.",
+"Çocuğun cebine adını ve yakınlarının telefonunu yazan bir kart koyun.":"Put a card in the child's pocket with their name and relatives' phone numbers.",
+"Sakinleştirmek için sevdiği küçük bir oyuncağı çantada tutun.":"Keep their favorite small comfort toy in the bag.",
+"Hastalığınızı ve kullandığınız ilaçları yazan bir kartı yanınızda taşıyın.":"Carry a card listing your illness and medications.",
+"İlaç ve tıbbi cihazlar için yedek planı doktorunuzla ve eczacınızla önceden konuşun.":"Discuss a backup plan for medications and medical devices with your doctor and pharmacist.",
+"Elektrikle çalışan cihazlar için yedek pil veya güç kaynağı bulundurun.":"Keep spare batteries or a power source for electrically powered devices.",
+"Sağlık ekiplerine hastalığınızı hemen söyleyebilmek için bilgilerinizi hazır tutun.":"Keep your information ready so you can immediately tell health teams about your condition.",
+"Hayvanınız için mama, su, tasma ve taşıma kabını çantaya ekleyin.":"Add food, water, a leash and a carrier for your pet to the bag.",
+"Aşı kartı ve kimlik veya çip bilgilerini yanınızda bulundurun.":"Keep vaccination records and identification or microchip information with you.",
+"Toplanma alanlarında hayvan kabul kuralları değişebilir, yetkililerden önceden öğrenin.":"Rules for pets at assembly areas may vary; learn them from authorities in advance.",
+"Hayvanınızı da çök-kapan-tutun anında güvenli bir yere almayı planlayın.":"Plan to move your pet to a safe place during drop-cover-hold."
+};
+var EDATA=[
+ {n:"Earthquake",o:["Secure heavy furniture such as bookshelves and cabinets to walls.","Identify safe places in the home, such as under sturdy tables and next to interior walls.","Learn where the electrical, natural gas and water shutoffs are.","Prepare an emergency bag and discuss the family meeting point."],
+  s:["Drop, cover and hold on, and remain in place until the shaking stops.","Stay away from windows, mirrors and objects that may fall.","Do not use elevators.","If outdoors, move to an open area away from buildings, poles and cables."],
+  a:["When shaking stops, stay calm and check yourself and people nearby.","If you smell gas, open windows and do not use matches or lighters.","Exit the building by stairs and go to the assembly area.","Be prepared for aftershocks and follow official announcements."]},
+ {n:"Flood",o:["Know that building in riverbeds and low areas should be avoided.","Keep important documents in a waterproof bag.","Monitor weather alerts."],
+  s:["Immediately move to a high place.","Do not walk or drive through flowing water; even shallow fast water can carry you away.","Do not touch electrical appliances with wet hands.","Stay away from underpasses and basements."],
+  a:["Do not return home until authorities allow it.","Do not consume food or drinking water exposed to flooding.","Do not use electricity or natural gas installations until they have been inspected."]},
+ {n:"Fire",o:["Install smoke detectors in your home.","Know your escape route and second exit.","Do not build fires in forest areas and fully extinguish cigarette butts before discarding them."],
+  s:["Immediately call 110 (or 177 for forest fires) or 112.","Move low in smoke and cover your mouth with a damp cloth.","Check a door for heat with the back of your hand before opening it.","Do not use elevators."],
+  a:["Do not enter the building until the fire department permits.","Have damaged electrical and gas installations inspected.","Notify health teams if anyone is injured."]},
+ {n:"Landslide",o:["Watch for cracks, leaning trees and utility poles on sloped terrain.","Be careful near slopes after heavy rain."],
+  s:["Escape in a direction perpendicular to the landslide toward a safe, higher place.","Leave the area immediately if you hear roaring or cracking."],
+  a:["Do not return to the landslide area.","Report the situation to 112 or AFAD.","Wait for official instructions."]}
+];
+var EITEMS=["Water (3 days per person)","Long-lasting, ready-to-eat food","First aid kit","Flashlight and spare batteries","Battery or rechargeable radio","Whistle","Power bank and charging cable","ID and copies of important documents","Personal medications","Blanket and spare clothing","Some cash","Personal hygiene supplies"];
+function applyEnglish(){
+ english=true;
+ if(!nodes.length){nodes=collect();nodes.forEach(function(n){n.__o=n.nodeValue})}
+ nodes.forEach(function(n){var k=n.__o.trim();if(EN[k])n.nodeValue=EN[k]});
+ DATA=JSON.parse(JSON.stringify(EDATA));ITEMS=EITEMS.slice();
+ L={o:"Before",s:"During",a:"After",done:"Your bag is ready. Remember to check it regularly.",pcs:"items ready"};
+ document.title=EN[OTITLE]||OTITLE;document.documentElement.lang="en";document.documentElement.dir="ltr";view();
+}
+function reset(){english=false;nodes.forEach(function(n){n.nodeValue=n.__o});DATA=JSON.parse(JSON.stringify(ODATA));ITEMS=OITEMS.slice();L=Object.assign({},OL);document.title=OTITLE;document.documentElement.lang='tr';document.documentElement.dir='ltr';view();$('langmsg').textContent=''}
 async function go(name){
-  var msg=$('langmsg');if(busy)return;
-  var sample=window.claude?await claude.use('sample'):null;
-  if(!sample){msg.textContent='Çeviri bu görünümde kullanılamıyor; tarayıcınızın çeviri özelliğini deneyin. / Translation is unavailable here; try your browser translate feature.';return}
-  if(!nodes.length){nodes=collect();nodes.forEach(function(n){n.__o=n.nodeValue})}
-  var src=nodes.map(function(n){return n.__o.trim()}).concat(flat()),chunks=[];
-  for(var i=0;i<src.length;i+=40)chunks.push(src.slice(i,i+40));
-  busy=true;msg.textContent='Çevriliyor… / Translating…';
-  try{
-    var res=await Promise.all(chunks.map(function(c){return sample.json('You translate the interface text of a disaster-safety information website from Turkish into this language: '+name+'. Reply with ONLY JSON like {"lang":"BCP-47 code","dir":"ltr or rtl","items":[...]}, where items holds exactly '+c.length+' translated strings in the same order. Keep numbers and proper names (Özel Çemberlitaş Koleji Anadolu Lisesi, Ömer Caba, Ömer Faruk Soylu, Ediz Ercan, AFAD) unchanged. If that is not a real language, reply {"error":true}.\nInput: '+JSON.stringify(c))}));
-    res.forEach(function(r,i){if(!r||r.error||!Array.isArray(r.items)||r.items.length!==chunks[i].length)throw new Error('bad')});
-    var out=[].concat.apply([],res.map(function(r){return r.items.map(String)})),k=nodes.length;
-    nodes.forEach(function(n,i){n.nodeValue=out[i]});
-    DATA=ODATA.map(function(d){var o={n:out[k++]};['o','s','a'].forEach(function(f){o[f]=d[f].map(function(){return out[k++]})});return o});
-    ITEMS=OITEMS.map(function(){return out[k++]});
-    L={o:out[k++],s:out[k++],a:out[k++],done:out[k++],pcs:out[k++]};document.title=out[k++];
-    var r0=res[0];if(/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(r0.lang||''))document.documentElement.lang=r0.lang;
-    document.documentElement.dir=r0.dir==='rtl'?'rtl':'ltr';
-    view();msg.textContent='✓ '+name;
-  }catch(e){msg.textContent='Çeviri yapılamadı. Dil adını kontrol edip tekrar deneyin. / Translation failed. Check the language name and try again.'}
-  finally{busy=false}
+  var msg=$('langmsg');
+  if(name==='English'){applyEnglish();msg.textContent='✓ English';return}
+  msg.textContent='Bu sürümde yalnızca Türkçe ve İngilizce desteklenmektedir. / This version supports Turkish and English only.';
 }
 function pick(l){l[1]==='Turkish'?reset():go(l[1])}
 function chips(f){var h=$('chips');h.innerHTML='';var q=(f||'').trim().toLowerCase();
@@ -485,8 +552,8 @@ function up(){var m=parseFloat(r.value),i=m<3?0:Math.min(6,Math.floor(m)-2);
     b.classList.toggle('is-damaged',damage&&!fall);b.classList.toggle('is-collapsed',fall);
     if(damage)damaged++;if(fall)collapsed++;
   });
-  $('building-status').textContent=collapsed?'Temsili bina etkisi: '+collapsed+' bina yıkılmış görünüyor.':damaged?'Temsili bina etkisi: '+damaged+' binada hasar görülüyor.':'Temsili bina etkisi: binalar sallanıyor.';
-  $('mv').textContent=m.toFixed(1).replace('.',',');
+  $('building-status').textContent=english?(collapsed?'Simulated building effect: '+collapsed+' buildings appear collapsed.':damaged?'Simulated building effect: damage is visible in '+damaged+' buildings.':'Simulated building effect: buildings are shaking.'):(collapsed?'Temsili bina etkisi: '+collapsed+' bina yıkılmış görünüyor.':damaged?'Temsili bina etkisi: '+damaged+' binada hasar görülüyor.':'Temsili bina etkisi: binalar sallanıyor.');
+  $('mv').textContent=english?m.toFixed(1):m.toFixed(1).replace('.',',');
   sim.querySelectorAll('.lv').forEach(function(e,j){e.hidden=j!==i});
   $('se').textContent=f(Math.pow(10,1.5*(m-5)));$('sa').textContent=f(Math.pow(10,m-5))}
 r.oninput=up;up()})();
