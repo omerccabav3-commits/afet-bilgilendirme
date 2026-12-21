@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Özel Çemberlitaş Koleji Afet Planı</title>
+<title>Bakımda — Özel Çemberlitaş Koleji Afet Planı</title>
 <meta name="claude:search" content="Türkçe afet bilgilendirme sitesi. Deprem, sel, yangın ve heyelan için önce, sırasında ve sonra yapılacakları anlatır; işaretlenebilir afet çantası listesi ve acil durum numaraları içerir. Okul ve ilçe projesi için hazırlanmış klasik düzenli, modern görünümlü bir bilgi sayfasıdır.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛟%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap">
@@ -165,9 +165,16 @@ section.tp{padding:0 0 60px}
 [dir=rtl] .card ul{padding-left:0;padding-right:20px}
 @media (max-width:820px){.sim,.cards{grid-template-columns:1fr}.mag{font-size:52px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog i{transition:none}.ripple i{animation:none;opacity:.35;transform:none}.building{animation:none}.building-body,.building-crack{transition:none}}
+body.maintenance{overflow:hidden}
+.maintenance-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:var(--navy);color:#fff;text-align:center}
+.maintenance-card{width:min(100%,560px);padding:36px 28px;border:1px solid #5b7699;border-radius:12px;background:var(--navy2)}
+.maintenance-card img{display:block;width:120px;height:112px;object-fit:cover;object-position:center top;clip-path:inset(0 0 5%);margin:0 auto 20px}
+.maintenance-card h1{font:800 clamp(28px,5vw,40px)/1.2 var(--f-head);margin:0 0 12px}
+.maintenance-card p{color:#c9d6e6;margin:0}
 </style>
 </head>
-<body>
+<body class="maintenance">
+<div id="site-content" inert aria-hidden="true">
 <div class="strip"><a href="tel:112">Acil durumda 112 numaralı hattı arayın.</a></div>
 <header>
   <div class="wrap bar">
@@ -497,5 +504,13 @@ addEventListener('scroll',function(){var c=window.pageYOffset||0;
 h.addEventListener('focusin',function(){h.classList.remove('hide')})})();
 $('langbtn').onclick=function(){var p=$('langpanel');p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)chips('')};
 </script>
+</div>
+<div class="maintenance-screen" role="status" aria-live="polite">
+  <div class="maintenance-card">
+    <img src="assets/okul-amblemi.jpeg" alt="Çemberlitaş Okulları amblemi">
+    <h1>Bakımdayız</h1>
+    <p>Sitemiz şu anda bakımda. Lütfen daha sonra tekrar ziyaret edin.</p>
+  </div>
+</div>
 </body>
 </html>
